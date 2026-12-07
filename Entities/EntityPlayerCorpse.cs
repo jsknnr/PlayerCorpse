@@ -199,7 +199,8 @@ namespace PlayerCorpse.Entities
                 return;
             }
 
-            Entity[] entities = chunk.Entities;
+            // Empty client chunks allocate their entity array on the first AddEntity call.
+            Entity[] entities = chunk.Entities ?? Array.Empty<Entity>();
             int count = chunk.EntitiesCount;
             for (int i = 0; i < entities.Length; i++)
             {
